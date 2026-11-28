@@ -1,26 +1,165 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--palette-background);
+  --color-text: var(--palette-text);
+  --color-card: var(--palette-surface);
+  --color-line: var(--palette-border);
+  --color-muted: var(--palette-muted);
+  --color-brand: var(--palette-primary);
+  --color-brand-soft: var(--palette-primary-soft);
+  --color-on-brand: var(--palette-on-primary);
+  --color-secondary: var(--palette-secondary);
+  --color-butter: var(--palette-butter);
+  --color-on-butter: var(--palette-on-butter);
+  --color-danger: var(--palette-danger);
+  --color-warn: var(--palette-warn);
+  --color-accent: var(--palette-accent);
+  --font-kaf: "KAF AREF", serif;
+  --font-amiri: "Amiri", serif;
+  --font-typokar: "Typokar", serif;
+  --font-liftaswash: "Liftaswash", serif;
+
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --palette-primary: #41574b;
+  --palette-primary-dark: #304338;
+  --palette-primary-soft: #e6ebe7;
+  --palette-on-primary: #ffffff;
+  --palette-muted: #687067;
+  --palette-border: #d5d5d5;
+  --palette-secondary: #e1c8b4;
+  --palette-accent: #c6a073;
+  --palette-background: #fbfbfb;
+  /* --palette-background: #eaeaea; */
+  --palette-surface: #ffffff;
+  --palette-text: #292c26;
+  --palette-butter: #f4e5b7;
+  --palette-on-butter: #574316;
+  --palette-danger: #b42318;
+  --palette-warn: #9a6700;
+
+  --font-body: "Amiri", serif;
+  --font-specials: "typokar", "KAF AREF", "Liftaswash", "Amiri", sans-serif;
+  --font-heading: "KAF AREF", "Amiri", serif;
+  --font-body: "Liftaswash", "Amiri", sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-hero: clamp(2.5rem, 6vw, 5rem);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-full: 999px;
+
+  --shadow-card: 0 4px 20px rgb(41 44 38 / 5%);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    direction: rtl;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@font-face {
+  font-family: "KAF AREF";
+  src: url("/fonts/KAF-AREF-RUQAA-TITL-SW-.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Liftaswash";
+  src: url("/fonts/Liftaswashfixed-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amiri";
+  src: url("/fonts/Amiri-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amiri";
+  src: url("/fonts/Amiri-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amiri";
+  src: url("/fonts/Amiri-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amiri";
+  src: url("/fonts/Amiri-BoldItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Typokar";
+  src: url("/fonts/typokar.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
 }
