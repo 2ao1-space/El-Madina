@@ -19,7 +19,6 @@
   --font-amiri: "Amiri", serif;
   --font-typokar: "Typokar", serif;
   --font-liftaswash: "Liftaswash", serif;
-
   --font-sans: var(--font-body);
 }
 
@@ -163,3 +162,228 @@
   font-weight: 400;
   font-display: swap;
 }
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  direction: rtl;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 44%,
+      rgb(230 235 231 / 75%),
+      transparent 24rem
+    ),
+    var(--palette-background);
+}
+
+.loading-brand {
+  position: relative;
+  width: 250px;
+  height: 270px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.milk-cup {
+  position: relative;
+  z-index: 2;
+  width: 112px;
+  height: 94px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border: 5px solid var(--palette-primary);
+  border-top: 7px solid var(--palette-primary);
+  border-radius: 7px 7px 38px 38px;
+  background: rgb(255 255 255 / 68%);
+  box-shadow:
+    inset 0 0 18px rgb(65 87 75 / 8%),
+    0 10px 24px rgb(65 87 75 / 10%);
+}
+
+.milk-cup::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  top: -12px;
+  right: -9px;
+  width: 50px;
+  height: 30px;
+  border: 5px solid var(--palette-primary);
+  border-right: 0;
+  border-radius: 0 30px 30px 0;
+  transform: translateX(100%);
+}
+
+.milk-fill {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: -4px;
+  left: 0;
+  height: 74%;
+  background: linear-gradient(180deg, #fffdf6 0%, #eee5cf 100%);
+  transform-origin: bottom;
+  transform: scaleY(0.08);
+  animation: loading-fill 2.8s 180ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.milk-fill::before {
+  content: "";
+  position: absolute;
+  right: -10%;
+  top: -7px;
+  width: 120%;
+  height: 14px;
+  border-radius: 50%;
+  background: #fffdf6;
+  animation: loading-wave 900ms ease-in-out infinite alternate;
+}
+
+.cup-shine {
+  position: absolute;
+  z-index: 5;
+  top: 20px;
+  right: 13px;
+  width: 7px;
+  height: 38px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 80%);
+  transform: rotate(5deg);
+}
+
+.loading-text {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 24px 0 0;
+  color: var(--palette-primary);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.loading-dots {
+  display: inline-flex;
+  gap: 3px;
+  direction: ltr;
+}
+
+.loading-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--palette-primary);
+  animation: loading-dot 1.2s ease-in-out infinite;
+}
+
+.loading-dots i:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.loading-dots i:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes loading-fill {
+  0%,
+  12% {
+    transform: scaleY(0.08);
+  }
+  58%,
+  78% {
+    transform: scaleY(0.9);
+  }
+  100% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes loading-pour {
+  0%,
+  8% {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+  }
+  18%,
+  68% {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+  82%,
+  100% {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+@keyframes loading-wave {
+  from {
+    transform: rotate(-2deg) scaleX(0.96);
+  }
+  to {
+    transform: rotate(2deg) scaleX(1.04);
+  }
+}
+
+@keyframes loading-brand-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes loading-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-logo,
+  .milk-pour,
+  .milk-fill,
+  .milk-fill::before,
+  .loading-dots i {
+    animation: none;
+  }
+
+  .loading-logo,
+  .milk-pour {
+    opacity: 1;
+  }
+
+  .milk-fill {
+    transform: scaleY(0.9);
+  }
+}
+/* :root {
+  --header-h: 68px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 80px;
+  }
+} */
+/* body {
+  padding-top: var(--header-h);
+  background: var(--color-ivory);
+} */
